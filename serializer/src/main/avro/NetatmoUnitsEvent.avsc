@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "NetatmoUnitsEvent",
+  "namespace": "com.meteo.netatmo.serializer.avro.model",
+  "doc": "Netatmo event",
+  "fields": [
+    { "name": "temperature", "type": "string" },
+    { "name": "humidity", "type": "string" },
+    { "name": "pressure", "type": "string" },
+    { "name": "co2", "type": "string" },
+    { "name": "noise", "type": "string" },
+    { "name": "timestamp", "type": "string" }
+  ]
+}

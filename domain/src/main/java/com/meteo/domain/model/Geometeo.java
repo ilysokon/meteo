@@ -56,7 +56,7 @@ public class Geometeo {
 
     @Override
     public String toString() {
-        return "Geometeo{" +
+        return "Geometeo {" +
                 "deviceId='" + deviceId + '\'' +
                 ", moduleId='" + moduleId + '\'' +
                 ", type='" + type + '\'' +

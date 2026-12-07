@@ -1,0 +1,57 @@
+package com.meteo.adapter.hivemq;
+
+import com.hivemq.client.mqtt.mqtt5.Mqtt5AsyncClient;
+import com.hivemq.client.mqtt.mqtt5.Mqtt5Client;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
+import jakarta.inject.Singleton;
+
+import java.util.concurrent.TimeUnit;
+
+@Singleton
+public class MqttConnection {
+    private final String host;
+    private final int port;
+    private final String clientId;
+    private Mqtt5AsyncClient client;
+
+    public MqttConnection(String host, int port, String clientId) {
+        this.host = host;
+        this.port = port;
+        this.clientId = clientId;
+    }
+
+    @PostConstruct
+    public void connect() {
+        client = Mqtt5Client.builder()
+                .identifier(clientId)
+                .serverHost(host)
+                .serverPort(port)
+                .automaticReconnect()
+                .initialDelay(1, TimeUnit.SECONDS)
+                .maxDelay(60, TimeUnit.SECONDS)
+                .applyAutomaticReconnect()
+                .addConnectedListener(ctx ->
+                        System.out.println("MQTT connected to " + host))
+                .addDisconnectedListener(ctx ->
+                        System.out.println("MQTT disconnected, reconnecting..."))
+                .buildAsync();
+
+        client.connect()
+                .thenRun(() -> System.out.println("MQTT client ready."))
+                .exceptionally(e -> {
+                    System.err.println("Initial connect failed: " + e.getMessage());
+                    return null;
+                });
+    }
+
+    Mqtt5AsyncClient getClient() {
+        return client;
+    }
+
+    @PreDestroy
+    public void disconnect() {
+        client.disconnect()
+                .thenRun(() -> System.out.println("MQTT client disconnected cleanly."));
+    }
+}

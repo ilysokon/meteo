@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "NetatmoEvent",
+  "namespace": "com.meteo.netatmo.serializer.avro.model",
+  "doc": "Netatmo event",
+  "fields": [
+    { "name": "deviceId", "type": "string" },
+    { "name": "moduleId", "type": "string" },
+    { "name": "value", "type": "double" },
+    { "name": "timestamp", "type": "long" }
+  ]
+}

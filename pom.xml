@@ -8,12 +8,13 @@
   <packaging>pom</packaging>
 
   <modules>
-      <module>adapter</module>
       <module>application</module>
       <module>bootstrap</module>
       <module>domain</module>
       <module>persistence</module>
       <module>crypto</module>
+      <module>serializer</module>
+      <module>adapter</module>
   </modules>
 
   <parent>
@@ -135,6 +136,7 @@
           <artifactId>micronaut-jackson-databind</artifactId>
       </dependency>
   </dependencies>
+
   <build>
     <plugins>
       <plugin>
