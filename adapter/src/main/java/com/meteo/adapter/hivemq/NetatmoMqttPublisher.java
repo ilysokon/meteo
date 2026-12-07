@@ -35,6 +35,7 @@ public class NetatmoMqttPublisher {
             Optional<Map.Entry<Instant, Double>> latestEntry = geometeo.getMeasure().entrySet()
                     .stream()
                     .max(Map.Entry.comparingByKey());
+            LOG.info("Latest entry: " + latestEntry);
             if (latestEntry.isPresent()) {
                 var builder = NetatmoEvent.newBuilder();
                 builder.setDeviceId(geometeo.getDeviceId());
