@@ -20,8 +20,8 @@ public class MqttConnection {
     private Mqtt5AsyncClient client;
 
     public MqttConnection(MqttConfiguration mqttConfiguration) {
-        this.host = mqttConfiguration.mqttHost();
-        this.port = Integer.parseInt(mqttConfiguration.mqttPort());
+        this.host = mqttConfiguration.host();
+        this.port = Integer.parseInt(mqttConfiguration.port());
         this.clientId = "meteo";
     }
 
