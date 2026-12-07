@@ -4,11 +4,20 @@ import org.apache.avro.io.BinaryEncoder;
 import org.apache.avro.io.DatumWriter;
 import org.apache.avro.io.EncoderFactory;
 import org.apache.avro.specific.SpecificDatumWriter;
+import org.apache.avro.util.ClassSecurityValidator;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 public class AvroSerializer {
+    static {
+        // Trust your generated Avro classes — required since Avro 1.11.x
+        // Set before any Avro serialization — works with all Avro 1.11.x versions
+        System.setProperty(
+                "org.apache.avro.SERIALIZABLE_PACKAGES",
+                "com.meteo.netatmo.serializer.avro.model"
+        );
+    }
 
     /**
      * Serializes any Avro SpecificRecord to a byte array (binary encoding).
