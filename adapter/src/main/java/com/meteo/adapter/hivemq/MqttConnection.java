@@ -19,10 +19,10 @@ public class MqttConnection {
     private final String clientId;
     private Mqtt5AsyncClient client;
 
-    public MqttConnection(String host, int port, String clientId) {
-        this.host = host;
-        this.port = port;
-        this.clientId = clientId;
+    public MqttConnection(MqttConfiguration mqttConfiguration) {
+        this.host = mqttConfiguration.mqttHost();
+        this.port = Integer.parseInt(mqttConfiguration.mqttPort());
+        this.clientId = "meteo";
     }
 
     @PostConstruct
