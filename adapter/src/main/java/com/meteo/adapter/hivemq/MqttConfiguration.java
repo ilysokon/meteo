@@ -4,8 +4,8 @@ import com.meteo.adapter.persistence.cassandra.CassandraConfiguration;
 import io.micronaut.context.annotation.ConfigurationProperties;
 import io.micronaut.context.annotation.Requires;
 
-@ConfigurationProperties(CassandraConfiguration.PREFIX)
-@Requires(property = CassandraConfiguration.PREFIX)
-public record MqttConfiguration(String mqttHost, String mqttPort) {
+@ConfigurationProperties(MqttConfiguration.PREFIX)
+@Requires(property = MqttConfiguration.PREFIX)
+public record MqttConfiguration(String host, String port) {
     public static final String PREFIX = "mqtt";
 }
