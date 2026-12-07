@@ -6,6 +6,8 @@ import com.meteo.domain.model.Geometeo;
 import com.meteo.netatmo.serializer.avro.AvroSerializer;
 import com.meteo.netatmo.serializer.avro.model.NetatmoEvent;
 import jakarta.inject.Singleton;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -15,6 +17,7 @@ import java.util.concurrent.CompletableFuture;
 
 @Singleton
 public class NetatmoMqttPublisher {
+    private static final Logger LOG = LoggerFactory.getLogger(NetatmoMqttPublisher.class);
 
     private final String topic;
     private final MqttConnection mqttConnection;
@@ -49,10 +52,10 @@ public class NetatmoMqttPublisher {
                         .contentType("application/avro")
                         .send()
                         .thenAccept(pubAck ->
-                                System.out.println("Published Avro event for device: "
+                                LOG.info("Published Avro event for device: "
                                         + geometeo.getDeviceId()))
                         .exceptionally(e -> {
-                            System.err.println("Publish failed: " + e.getMessage());
+                            LOG.error("Publish failed: " + e.getMessage());
                             return null;
                         });
 

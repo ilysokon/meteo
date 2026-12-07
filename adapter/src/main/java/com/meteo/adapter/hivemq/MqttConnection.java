@@ -5,11 +5,15 @@ import com.hivemq.client.mqtt.mqtt5.Mqtt5Client;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import jakarta.inject.Singleton;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
 @Singleton
 public class MqttConnection {
+    private static final Logger LOG = LoggerFactory.getLogger(MqttConnection.class);
+
     private final String host;
     private final int port;
     private final String clientId;
@@ -32,15 +36,15 @@ public class MqttConnection {
                 .maxDelay(60, TimeUnit.SECONDS)
                 .applyAutomaticReconnect()
                 .addConnectedListener(ctx ->
-                        System.out.println("MQTT connected to " + host))
+                        LOG.info("MQTT connected to " + host))
                 .addDisconnectedListener(ctx ->
-                        System.out.println("MQTT disconnected, reconnecting..."))
+                        LOG.info("MQTT disconnected, reconnecting..."))
                 .buildAsync();
 
         client.connect()
-                .thenRun(() -> System.out.println("MQTT client ready."))
+                .thenRun(() -> LOG.info("MQTT client ready."))
                 .exceptionally(e -> {
-                    System.err.println("Initial connect failed: " + e.getMessage());
+                    LOG.error("Initial connect failed: " + e.getMessage());
                     return null;
                 });
     }

@@ -24,7 +24,7 @@ public class CassandraPersistenceService implements PersistenceService {
         final var cassandraConnector = new CassandraConnector();
         cassandraConnector.connect(cassandraConfiguration.contactPoints(), cassandraConfiguration.dataCenter());
         geometeoCqlRepository = new GeometeoCqlRepository(cassandraConnector.getSession(), cassandraConfiguration.keyspace(), netatmoConfiguration.accessToken());
-        System.out.println("Successfully connected to cassandra: " + cassandraConnector.getSession().toString());
+        LOG.info("Successfully connected to cassandra: " + cassandraConnector.getSession().toString());
 		LOG.info("CassandraPersistenceService is created");
 	}
 

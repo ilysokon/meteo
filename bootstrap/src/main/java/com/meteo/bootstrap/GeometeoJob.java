@@ -15,16 +15,18 @@ import jakarta.inject.Singleton;
 
 @Singleton
 public class GeometeoJob {
-	private final NetatmoMeteoService netatmoMeteoService;
-    private final NetatmoConfigurationService netatmoConfigurationService;
-    private final String delay;
-	private static final Logger LOG = LoggerFactory.getLogger(GeometeoJob.class);
+    private static final Logger LOG = LoggerFactory.getLogger(GeometeoJob.class);
 
-	@Inject()
-	public GeometeoJob(final NetatmoMeteoService netatmoMeteoService, final NetatmoConfigurationService netatmoConfigurationService, @Value("${scheduler.geometeo.measure.delay}") String delay) {
+    private final NetatmoMeteoService netatmoMeteoService;
+    private final NetatmoConfigurationService netatmoConfigurationService;
+    @Value("${scheduler.geometeo.measure.delay}")
+    private String delay;
+
+	@Inject
+	public GeometeoJob(final NetatmoMeteoService netatmoMeteoService, final NetatmoConfigurationService netatmoConfigurationService) {
 		this.netatmoMeteoService = netatmoMeteoService;
         this.netatmoConfigurationService = netatmoConfigurationService;
-        this.delay = delay;
+
         LOG.info("GeometeoJob created");
 	}
 
