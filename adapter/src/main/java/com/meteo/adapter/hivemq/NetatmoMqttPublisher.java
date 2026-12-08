@@ -33,15 +33,11 @@ public class NetatmoMqttPublisher {
 
     public NetatmoMqttPublisher(final MqttConfiguration mqttConfiguration) {
         this.mqttConfiguration = mqttConfiguration;
-        this.clientId = "meteo";
+        this.clientId = "meteo" + "-" + System.getenv("ROOM_NAME");
     }
 
     public void setTopic(String topic) {
         this.topic = topic;
-    }
-
-    public String setClientId(String moduleId) {
-        return clientId + "-" +moduleId;
     }
 
     @PostConstruct

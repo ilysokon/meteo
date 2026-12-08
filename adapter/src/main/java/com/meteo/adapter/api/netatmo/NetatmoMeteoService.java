@@ -57,8 +57,6 @@ public class NetatmoMeteoService implements GeometeoService {
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
         netatmoMqttPublisher.setTopic(topic);
-        netatmoMqttPublisher.setClientId(deviceId);
-
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
@@ -76,7 +74,6 @@ public class NetatmoMeteoService implements GeometeoService {
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
         netatmoMqttPublisher.setTopic(topic);
-        netatmoMqttPublisher.setClientId(moduleId);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
