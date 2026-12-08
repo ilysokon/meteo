@@ -45,18 +45,18 @@ public class GeometeoJob {
                 netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "noise", "meteo/livingroom/measurements/noise", 5, 5);
             } case "OUTDOOR" -> {
                 // "NAModule1", "Outdoor"
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a","02:00:00:84:50:66", "temperature", 1, 2);
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a","02:00:00:84:50:66", "humidity", 2, 2);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a","02:00:00:84:50:66", "temperature", "meteo/outdoor/measurements/temperature", 1, 2);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a","02:00:00:84:50:66", "humidity", "meteo/outdoor/measurements/humidity", 2, 2);
             } case "BEDROOM" -> {
                 // "NAModule4", "Bedroom"
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "temperature", 1, 3);
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "humidity", 2, 3);
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "CO2", 3, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "temperature", "meteo/bedroom/measurements/temperature", 1, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "humidity", "meteo/bedroom/measurements/humidity", 2, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:c3:ee", "CO2", "meteo/bedroom/measurements/co2", 3, 3);
             } case "BABYROOM" -> {
                 // "NAModule4", "Baby room"
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "temperature", 1, 3);
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "humidity", 2, 3);
-                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "CO2", 3, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "temperature", "meteo/babyroom/measurements/temperature", 1, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "humidity", "meteo/babyroom/measurements/humidity", 2, 3);
+                netatmoMeteoService.fetchMeasurePersistAndPublish("70:ee:50:84:33:6a", "03:00:00:07:11:9c", "CO2", "meteo/babyroom/measurements/co2", 3, 3);
             }
         }
 	}

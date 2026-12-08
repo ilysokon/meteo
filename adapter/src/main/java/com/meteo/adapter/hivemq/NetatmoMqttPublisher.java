@@ -27,7 +27,7 @@ public class NetatmoMqttPublisher {
     private String topic;
     private Mqtt5AsyncClient client;
     private final MqttConfiguration mqttConfiguration;
-    private final String clientId;
+    private String clientId;
 
     private final AtomicBoolean connected = new AtomicBoolean(false);
 
@@ -38,6 +38,10 @@ public class NetatmoMqttPublisher {
 
     public void setTopic(String topic) {
         this.topic = topic;
+    }
+
+    public String setClientId(String moduleId) {
+        return clientId + "-" +moduleId;
     }
 
     @PostConstruct
