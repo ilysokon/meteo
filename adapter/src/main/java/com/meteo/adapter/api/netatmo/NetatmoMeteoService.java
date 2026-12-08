@@ -3,17 +3,15 @@ package com.meteo.adapter.api.netatmo;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.meteo.adapter.api.netatmo.model.MeteoResponse;
-import com.meteo.adapter.hivemq.MqttConnection;
 import com.meteo.adapter.hivemq.NetatmoMqttPublisher;
 import com.meteo.application.ports.out.geometeo.GeometeoService;
 import com.meteo.application.ports.out.persistence.PersistenceService;
 import com.meteo.domain.model.Geometeo;
 import io.reactivex.Flowable;
 import jakarta.inject.Inject;
+import jakarta.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import jakarta.inject.Singleton;
 import reactor.core.publisher.Flux;
 
 import java.time.Instant;
@@ -38,17 +36,17 @@ public class NetatmoMeteoService implements GeometeoService {
     private final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient;
     private final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient;
     private final PersistenceService persistenceService;
-    private final MqttConnection mqttConnection;
+    private final NetatmoMqttPublisher netatmoMqttPublisher;
     private final NetatmoConfiguration netatmoConfiguration;
 
     @Inject
-    public NetatmoMeteoService(final NetatmoConfiguration netatmoConfiguration, final MqttConnection mqttConnection, final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient, final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient, final PersistenceService persistenceService, final ObjectMapper objectMapper) {
+    public NetatmoMeteoService(final NetatmoConfiguration netatmoConfiguration, final NetatmoMqttPublisher netatmoMqttPublisher, final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient, final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient, final PersistenceService persistenceService, final ObjectMapper objectMapper) {
         this.netatmoGetMeasureApiClient = netatmoGetMeasureApiClient;
         this.netatmoLowLevelGetMeasureApiClient = netatmoLowLevelGetMeasureApiClient;
         this.persistenceService = persistenceService;
-        this.netatmoConfiguration = netatmoConfiguration;
+        this.netatmoMqttPublisher = netatmoMqttPublisher;
         this.objectMapper = objectMapper;
-        this.mqttConnection = mqttConnection;
+        this.netatmoConfiguration = netatmoConfiguration;
 
         LOG.info("NetatmoMeteoService is created");
 	}
@@ -58,6 +56,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
+        netatmoMqttPublisher.setTopic(topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
@@ -66,7 +65,7 @@ public class NetatmoMeteoService implements GeometeoService {
                 .map(result -> new Geometeo(deviceId, type, beginDate, endDate, result.getBody().entrySet().stream()
                         .map(entry ->  Map.entry(entry.getKey(), entry.getValue().getFirst()))
                         .collect(toMap(Map.Entry::getKey, Map.Entry::getValue))))
-        ).subscribe(new ReactiveStreamsSubscriber(persistenceService, new NetatmoMqttPublisher(mqttConnection, topic), "no data in request: " + requestNumber + ", for deviceId " + deviceId));
+        ).subscribe(new ReactiveStreamsSubscriber(persistenceService, netatmoMqttPublisher, "no data in request: " + requestNumber + ", for deviceId " + deviceId));
     }
 
     @Override
@@ -74,6 +73,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + ", modedelId: " + moduleId +  " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
+        netatmoMqttPublisher.setTopic(topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
@@ -82,7 +82,7 @@ public class NetatmoMeteoService implements GeometeoService {
                 .map(result -> new Geometeo(deviceId, moduleId, type, beginDate, endDate, result.getBody().entrySet().stream()
                         .map(entry ->  Map.entry(entry.getKey(), entry.getValue().getFirst()))
                         .collect(toMap(Map.Entry::getKey, Map.Entry::getValue))))
-        ).subscribe(new ReactiveStreamsSubscriber(persistenceService, new NetatmoMqttPublisher(mqttConnection, topic), "no data in request: " + requestNumber + ", for deviceId " + deviceId));
+        ).subscribe(new ReactiveStreamsSubscriber(persistenceService, netatmoMqttPublisher, "no data in request: " + requestNumber + ", for deviceId " + deviceId));
 	}
 
     private MeteoResponse mapToGeometeoData(int requestNumber, int targetRequestNumber, MeteoResponse meteoResponse) throws JsonProcessingException {
