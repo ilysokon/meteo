@@ -39,7 +39,6 @@ public class NetatmoMeteoService implements GeometeoService {
     private final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient;
     private final PersistenceService persistenceService;
     private final NetatmoConfiguration netatmoConfiguration;
-    private final MqttConfiguration mqttConfiguration;
     private final MqttConnection mqttConnection;
 
     @Inject
@@ -50,7 +49,6 @@ public class NetatmoMeteoService implements GeometeoService {
         this.objectMapper = objectMapper;
         this.mqttConnection = mqttConnection;
         this.netatmoConfiguration = netatmoConfiguration;
-        this.mqttConfiguration = mqttConfiguration;
 
         LOG.info("NetatmoMeteoService is created");
 	}
@@ -60,7 +58,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
-        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, mqttConfiguration, topic);
+        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
@@ -77,7 +75,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + ", modedelId: " + moduleId +  " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
-        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, mqttConfiguration, topic);
+        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
