@@ -3,6 +3,8 @@ package com.meteo.adapter.api.netatmo;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.meteo.adapter.api.netatmo.model.MeteoResponse;
+import com.meteo.adapter.hivemq.MqttConfiguration;
+import com.meteo.adapter.hivemq.MqttConnection;
 import com.meteo.adapter.hivemq.NetatmoMqttPublisher;
 import com.meteo.application.ports.out.geometeo.GeometeoService;
 import com.meteo.application.ports.out.persistence.PersistenceService;
@@ -36,17 +38,19 @@ public class NetatmoMeteoService implements GeometeoService {
     private final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient;
     private final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient;
     private final PersistenceService persistenceService;
-    private final NetatmoMqttPublisher netatmoMqttPublisher;
     private final NetatmoConfiguration netatmoConfiguration;
+    private final MqttConfiguration mqttConfiguration;
+    private final MqttConnection mqttConnection;
 
     @Inject
-    public NetatmoMeteoService(final NetatmoConfiguration netatmoConfiguration, final NetatmoMqttPublisher netatmoMqttPublisher, final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient, final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient, final PersistenceService persistenceService, final ObjectMapper objectMapper) {
+    public NetatmoMeteoService(final MqttConnection mqttConnection, final NetatmoConfiguration netatmoConfiguration, final MqttConfiguration mqttConfiguration, final NetatmoGetMeasureApiClient netatmoGetMeasureApiClient, final NetatmoLowLevelGetMeasureApiClient netatmoLowLevelGetMeasureApiClient, final PersistenceService persistenceService, final ObjectMapper objectMapper) {
         this.netatmoGetMeasureApiClient = netatmoGetMeasureApiClient;
         this.netatmoLowLevelGetMeasureApiClient = netatmoLowLevelGetMeasureApiClient;
         this.persistenceService = persistenceService;
-        this.netatmoMqttPublisher = netatmoMqttPublisher;
         this.objectMapper = objectMapper;
+        this.mqttConnection = mqttConnection;
         this.netatmoConfiguration = netatmoConfiguration;
+        this.mqttConfiguration = mqttConfiguration;
 
         LOG.info("NetatmoMeteoService is created");
 	}
@@ -56,7 +60,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
-        netatmoMqttPublisher.setTopic(topic);
+        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, mqttConfiguration, topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
@@ -73,7 +77,7 @@ public class NetatmoMeteoService implements GeometeoService {
 		LOG.info("Getting meteo data from Netatmo Low Level Api client for deviceId: " + deviceId + ", modedelId: " + moduleId +  " and type: " + type);
         Instant endDate = getEndDate(requestNumber);
         Instant beginDate = getBeginDate();
-        netatmoMqttPublisher.setTopic(topic);
+        NetatmoMqttPublisher netatmoMqttPublisher = new NetatmoMqttPublisher(mqttConnection, mqttConfiguration, topic);
 
         LOG.info("beginDate: " + beginDate + ", endDate: " + endDate);
         Flux.from(
