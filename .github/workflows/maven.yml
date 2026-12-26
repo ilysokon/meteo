@@ -14,6 +14,7 @@ on:
       - main
       - micronaut\+cassandra\+kafka\+GoogleTink
       - hivemq
+      - netatmo-api
 jobs:
   build:
     runs-on: ubuntu-latest
