@@ -38,3 +38,8 @@ docker.io/library/cassandra:4.1.10 docker.io/library/cassandra:4.1.10 ilysokon/m
     meteo-babyroom-5ff48f8455-d4gb8 \
     -c meteo \
     --timestamps
+
+# Read secret value: NETATMO_ACCESS_TOKEN
+kubectl get secret netatmo-secret -n meteo \
+-o jsonpath='{.data.NETATMO_ACCESS_TOKEN}' \
+| base64 -d
