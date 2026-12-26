@@ -64,7 +64,7 @@ public class NetatmoMeteoService implements GeometeoService {
         Flux.from(
              Flowable.fromPublisher(netatmoLowLevelGetMeasureApiClient.fetchMeasure(deviceId, type, beginDate.getEpochSecond(), endDate.getEpochSecond()))
                 .map(meteoResponse -> mapToGeometeoData(requestNumber, targetRequestNumber, meteoResponse))
-                .map(result -> new Geometeo(deviceId, type, beginDate, endDate, result.getBody().entrySet().stream()
+                .map(result -> new Geometeo(deviceId, type, "max", beginDate, endDate, result.getBody().entrySet().stream()
                         .map(entry ->  Map.entry(entry.getKey(), entry.getValue().getFirst()))
                         .collect(toMap(Map.Entry::getKey, Map.Entry::getValue))))
         ).subscribe(new ReactiveStreamsSubscriber(persistenceService, netatmoMqttPublisher, "no data in request: " + requestNumber + ", for deviceId " + deviceId));
@@ -81,7 +81,7 @@ public class NetatmoMeteoService implements GeometeoService {
         Flux.from(
               Flowable.fromPublisher(netatmoLowLevelGetMeasureApiClient.fetchMeasure(deviceId, moduleId, type, beginDate.getEpochSecond(), endDate.getEpochSecond()))
                 .map(meteResponse -> mapToGeometeoData(requestNumber, targetRequestNumber, meteResponse))
-                .map(result -> new Geometeo(deviceId, moduleId, type, beginDate, endDate, result.getBody().entrySet().stream()
+                .map(result -> new Geometeo(deviceId, moduleId, type, "max", beginDate, endDate, result.getBody().entrySet().stream()
                         .map(entry ->  Map.entry(entry.getKey(), entry.getValue().getFirst()))
                         .collect(toMap(Map.Entry::getKey, Map.Entry::getValue))))
         ).subscribe(new ReactiveStreamsSubscriber(persistenceService, netatmoMqttPublisher, "no data in request: " + requestNumber + ", for deviceId " + deviceId));

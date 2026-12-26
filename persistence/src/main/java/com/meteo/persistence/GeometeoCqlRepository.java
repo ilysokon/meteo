@@ -55,7 +55,7 @@ public class GeometeoCqlRepository {
 //                .setLong("date_begin", geometeo.getBeginDate())
                 .setInstant("date_end", geometeo.getEndDate())
 //                .setLong("date_end", geometeo.getEndDate())
-                .setString("scale", "30min")
+                .setString("scale", geometeo.getScale())
                 .setBoolean("optimize", false)
                 .setBoolean("realtime", true)
                 .setMap("measure", geometeo.getMeasure(), Instant.class, Double.class)

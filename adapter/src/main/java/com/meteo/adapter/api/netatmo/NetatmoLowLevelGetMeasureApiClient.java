@@ -25,7 +25,7 @@ public class NetatmoLowLevelGetMeasureApiClient {
                 .queryParam("scale", "max")
                 .queryParam("optimize", "false")
                 .queryParam("real_time", "true")
-                .queryParam("limit", "1")
+                //.queryParam("limit", "1")
                 .queryParam("date_end", "last")
                 .path("getmeasure")
                 .build();
