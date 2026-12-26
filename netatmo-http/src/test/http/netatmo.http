@@ -122,6 +122,36 @@ Authorization: Bearer {{access_token}}
 
 ### /getmeasure - Smart Home Wether Station: [Temperature, Humidity, CO2, Pressure, Noise]
 
+
+
+# curl -G "https://api.netatmo.com/api/getmeasure"
+#  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+#  --data-urlencode "device_id=${DEVICE_ID}"
+#  --data-urlencode "scale=max"
+#  --data-urlencode "type=Temperature,CO2,Humidity,Pressure,Noise"
+#  --data-urlencode "date_end=last"
+#  --data-urlencode "limit=1"
+#  --data-urlencode "optimize=false"
+#  --data-urlencode "real_time=true"
+
+# The important parameters are scale=max, date_end=last and limit=1.
+# They are intended to retrieve the latest stored measurement at the finest available resolution.
+
+I have not tested this request against your station. If date_end=last is rejected, use a recent time range with Unix timestamps and select the newest returned entry.
+POST https://api.netatmo.com/api/getmeasure
+Authorization: Bearer ${ACCESS_TOKEN}
+Content-Type: application/x-www-form-urlencoded
+
+device_id = %24%7BDEVICE_ID%7D &
+scale = max &
+type = Temperature%2CCO2%2CHumidity%2CPressure%2CNoise &
+date_end = last &
+limit = 1 &
+optimize = false &
+real_time = true
+
+###
+
 # curl -X GET "https://api.netatmo.com/api/getmeasure?device_id=70%3AEE%3A50%3A84%3A33%3A6A&scale=1day&type=temperature&type=humidity&type=co2&type=pressure&optimize=false&real_time=false" -H "accept: application/json" -H "Authorization: Bearer {{bearerToken}}"
 # GET {{netatmoApi-protocolHostAndPort}}/api/getmeasure?device_id={{deviceId}}&scale=1day&type=temperature&type=humidity&type=co2&type=pressure&type=noise&optimize=false&real_time=false
 # GET {{netatmoApi-protocolHostAndPort}}/api/getmeasure?device_id={{deviceId}}&scale=1day&type=pressure&optimize=false&real_time=false

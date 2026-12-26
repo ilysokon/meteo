@@ -22,9 +22,11 @@ public class NetatmoLowLevelGetMeasureApiClient {
                                               NetatmoConfigurationService configurationService) {
         this.httpClient = httpClient;
         uri = UriBuilder.of("/api")
-                .queryParam("scale", "30min")
+                .queryParam("scale", "max")
                 .queryParam("optimize", "false")
                 .queryParam("real_time", "true")
+                .queryParam("limit", "1")
+                .queryParam("date_end", "last")
                 .path("getmeasure")
                 .build();
         this.configurationService = configurationService;
@@ -34,8 +36,6 @@ public class NetatmoLowLevelGetMeasureApiClient {
         var uri = UriBuilder.of(this.uri)
                 .queryParam("device_id", deviceId)
                 .queryParam("type", type)
-                .queryParam("date_begin", beginDate)
-                .queryParam("date_end", endDate)
                 .build();
         HttpRequest<?> req = HttpRequest.GET(uri)
                 .header(HttpHeaders.USER_AGENT, "Micronaut HTTP Client")
@@ -47,12 +47,8 @@ public class NetatmoLowLevelGetMeasureApiClient {
     Publisher<MeteoResponse> fetchMeasure(String deviceId, String moduleId, String type, Long beginDate, Long endDate) {
         var uri = UriBuilder.of(this.uri)
                 .queryParam("device_id", deviceId)
-                // for deployment test: TODO: remove this line
-                .queryParam("device_id", deviceId)
                 .queryParam("module_id", moduleId)
                 .queryParam("type", type)
-                .queryParam("date_begin", beginDate)
-                .queryParam("date_end", endDate)
                 .build();
         HttpRequest<?> req = HttpRequest.GET(uri)
                 .header(HttpHeaders.USER_AGENT, "Micronaut HTTP Client")
